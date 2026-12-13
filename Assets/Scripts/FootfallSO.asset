@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c94cb9bdb6e4b442abae746633f3006, type: 3}
+  m_Name: FootfallSO
+  m_EditorClassIdentifier: Assembly-CSharp::FootFallSO
+  footfalls:
+  - area: 0
+    employees: 25
+    workers: 20
+  - area: 1
+    employees: 50
+    workers: 10
+  - area: 2
+    employees: 5
+    workers: 50
+  - area: 3
+    employees: 4
+    workers: 40
