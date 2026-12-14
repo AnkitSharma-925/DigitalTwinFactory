@@ -61,7 +61,7 @@ public class WeatherManager
 
         int maxWait = 20;
 
-        Debug.Log(Input.location.isEnabledByUser);
+        Debug.Log($"Location enabled: {Input.location.isEnabledByUser}");
 
         while (Input.location.status ==
                LocationServiceStatus.Initializing && maxWait > 0)
