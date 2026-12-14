@@ -52,7 +52,7 @@ public class ZoneUI : BaseUI
     {
         int totalP = footFallSO.GetPeopleAt(area);
         int currentP = currentW + currentE;
-        totalPeople.text = $"{currentP}";
+        totalPeople.text = $"{currentP} / {totalP}";
         peopleSlider.maxValue = totalP;
         peopleSlider.value = currentP;
     }

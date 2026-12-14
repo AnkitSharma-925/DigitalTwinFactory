@@ -11,6 +11,7 @@ public class OverviewUI : BaseUI
     [SerializeField] TextMeshProUGUI temp;
     [SerializeField] TextMeshProUGUI humid;
     [SerializeField] TextMeshProUGUI condition;
+    [SerializeField] TextMeshProUGUI info;
 
     [Header("Occupancy")]
     [SerializeField] TextMeshProUGUI employees;
@@ -34,8 +35,17 @@ public class OverviewUI : BaseUI
 
     public void Populate()
     {
-        if (CO_WeatherRoutine != null) StopCoroutine(CO_WeatherRoutine);
-        CO_WeatherRoutine = StartCoroutine(weatherManager.GetTempInfo(UpdateTempUI));
+        info.text = string.Empty;
+        if (Application.internetReachability == NetworkReachability.NotReachable)
+        {
+            Debug.Log("No network");
+            info.text = "No network";
+        }
+        else
+        {
+            if (CO_WeatherRoutine != null) StopCoroutine(CO_WeatherRoutine);
+            CO_WeatherRoutine = StartCoroutine(weatherManager.GetTempInfo(UpdateTempUI));
+        }
 
         employees.text = $"{footFallSO.GetTotalEmployees()}";
         workers.text = $"{footFallSO.GetTotalWorkers()}";
